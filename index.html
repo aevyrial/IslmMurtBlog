@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сайт блог</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top__left">
+    <div class="logo"><span>Blog</span></div>
+
+    <div class="search">
+      <input id="q" placeholder="Поиск по заголовкам" list="postHints" autocomplete="off">
+      <datalist id="postHints"></datalist>
+      <button id="searchBtn">Найти</button>
+    </div>
+  </div>
+
+  <div class="top__right" id="me"></div>
+</header>
+
+<main class="container">
+
+  <section id="feedView">
+    <div class="card head">
+      <div>
+        <h2>Лента</h2>
+        <div class="muted small" id="feedInfo"></div>
+      </div>
+      <div class="row">
+        <button id="newBtn" class="ghost">+ Статья</button>
+      </div>
+    </div>
+
+    <div id="posts"></div>
+
+    <div class="card pager">
+      <button id="prevBtn" class="ghost">Назад</button>
+      <div class="muted">Стр. <b id="pageNum">1</b></div>
+      <button id="nextBtn" class="ghost">Вперёд</button>
+    </div>
+  </section>
+
+  <section id="editorView" class="hidden">
+    <div class="card">
+      <div class="head">
+        <div>
+          <h2 id="editTitle">Новая статья</h2>
+          <div class="muted small" id="editHint"></div>
+        </div>
+        <button id="backBtn" class="ghost">← В ленту</button>
+      </div>
+
+      <form id="postForm" class="form">
+        <label>Заголовок
+          <input id="postTitle" maxlength="120" required>
+        </label>
+        <label>Текст
+          <textarea id="postBody" rows="10" required></textarea>
+        </label>
+        <div class="row">
+          <button>Сохранить</button>
+          <button type="button" id="cancelBtn" class="ghost">Отмена</button>
+        </div>
+        <div class="err" id="postErr"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="profileView" class="hidden">
+    <div class="card">
+      <div class="head">
+        <div>
+          <h2>Профиль</h2>
+          <div class="muted small" id="profileSub"></div>
+        </div>
+        <button id="profileBackBtn" class="ghost">← В ленту</button>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div id="profileAva" class="ava"></div>
+        <div>
+          <div style="font-weight:900;font-size:18px" id="profileName"></div>
+          <div class="muted small" id="profileSince"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <span class="badge">Лайков поставил: <b id="stLikes">0</b></span>
+        <span class="badge">Статей: <b id="stPosts">0</b></span>
+        <span class="badge">Комментариев: <b id="stComments">0</b></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="head"><h3>Статьи пользователя</h3></div>
+      <div id="profilePosts" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div id="modal" class="modal hidden" aria-hidden="true">
+  <div class="modal__backdrop" id="modalBg"></div>
+
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <div>
+        <div class="modal__title" id="modalTitle">Вход</div>
+        <div class="muted small" id="modalSub"></div>
+      </div>
+      <button class="iconBtn" id="modalClose" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div id="modalLoginPage">
+      <form id="loginForm" class="form">
+        <label>Имя
+          <input id="loginName" required>
+        </label>
+        <label>Пароль
+          <input id="loginPass" type="password" required>
+        </label>
+        <button>Войти</button>
+        <div class="err" id="loginErr"></div>
+      </form>
+
+      <div class="muted small" style="margin-top:10px">
+        Нет аккаунта?
+        <button type="button" class="linkBtn" id="toRegBtn">Регистрация</button>
+      </div>
+    </div>
+
+    <div id="modalRegPage" class="hidden">
+      <form id="regForm" class="form">
+        <label>Имя
+          <input id="regName" required>
+        </label>
+        <label>Пароль
+          <input id="regPass" type="password" required>
+        </label>
+
+        <label>Аватар
+          <input id="regAva" type="file" accept="image/*">
+        </label>
+
+        <button>Зарегистрироваться</button>
+        <div class="err" id="regErr"></div>
+      </form>
+
+      <div class="muted small" style="margin-top:10px">
+        Уже есть аккаунт?
+        <button type="button" class="linkBtn" id="toLoginBtn">Вход</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
